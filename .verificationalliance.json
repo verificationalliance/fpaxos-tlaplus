@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "project": "lean",
+ "modules": [
+  "FPaxos",
+  "Proof"
+ ],
+ "claims": [
+  {
+   "says": "In every reachable state of the FPaxos model, if every phase-1 quorum meets every phase-2 quorum, a value agreed by a phase-2 quorum at a ballot is the only value proposed at any higher ballot.",
+   "theorem": "FPaxos.reachable_safeValue",
+   "about": "model"
+  },
+  {
+   "says": "In every reachable state of the FPaxos model, if phase-1 quorums exist and each meets every phase-2 quorum, at most one value is Decided (agreed at every ballot, as in the TLA+ spec).",
+   "theorem": "FPaxos.reachable_safety",
+   "about": "model"
+  },
+  {
+   "says": "Every reachable state of the FPaxos model satisfies its inductive invariants, e.g. one proposal per ballot, every vote has a proposal, and every proposal has a phase-1 quorum certificate.",
+   "theorem": "FPaxos.reachable_invariants",
+   "about": "model"
+  }
+ ]
+}
